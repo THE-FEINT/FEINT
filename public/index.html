@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة كَلَك - النسخة المخصصة</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; text-align: center; background-color: #f4f4f4; color: #333; }
+        #game-container { max-width: 800px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .timer-bar { height: 20px; background-color: #4CAF50; transition: width 1s linear; border-radius: 10px; margin-bottom: 15px; }
+        .timer-bar.pulsing { animation: pulse-red 0.5s infinite alternate; background-color: red !important; }
+        @keyframes pulse-red {
+            from { opacity: 1; }
+            to { opacity: 0.7; }
+        }
+        .answer-option { padding: 10px; margin: 5px; background: #eee; border-radius: 5px; cursor: pointer; border: 2px solid transparent; }
+        .answer-option:hover { border-color: #007bff; }
+        #message { color: red; font-weight: bold; }
+        .score-board { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 10px; }
+        .player-score { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eee; }
+        .player-status { font-size: 0.8em; color: #666; }
+        .player-name.has-delete-option { color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>لعبة كَلَك 🃏</h1>
+        <div id="join-form">
+            <input type="text" id="player-name-input" placeholder="أدخل اسمك" required>
+            <button onclick="joinGame()">انضمام</button>
+        </div>
+
+        <div id="game-area" style="display: none;">
+            <div id="timer-display">
+                <p>الوقت المتبقي: <span id="time-left">--</span> ثانية</p>
+                <div id="timer-bar" class="timer-bar" style="width: 100%;"></div>
+            </div>
+
+            <h3 id="game-state">في انتظار اللاعبين...</h3>
+            <p id="question-category"></p>
+            <p id="current-question" style="font-size: 1.5em; font-weight: bold;"></p>
+
+            <div id="writing-phase" style="display: none;">
+                <p>أدخل إجابة خادعة أو الإجابة الصحيحة إذا كنت تعرفها:</p>
+                <input type="text" id="answer-input" placeholder="إجابتك هنا" maxlength="100">
+                <button onclick="submitAnswer()">إرسال الإجابة</button>
+            </div>
+
+            <div id="voting-phase" style="display: none;">
+                <p>اختر الإجابة التي تظن أنها الصحيحة:</p>
+                <div id="answers-container">
+                    </div>
+            </div>
+
+            <div id="scoring-phase" style="display: none;">
+                <h2>نتائج الجولة</h2>
+                <p id="correct-answer-display"></p>
+                <div id="results-details">
+                    </div>
+            </div>
+            
+            <p id="message"></p>
+        </div>
+
+        <div class="score-board">
+            <h3>لوحة النتائج</h3>
+            <div id="players-list">
+                </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
